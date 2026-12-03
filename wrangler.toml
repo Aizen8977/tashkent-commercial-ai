@@ -2,3 +2,7 @@
 name = "tashkent-commercial-ai"
 main = "src/index.js"
 compatibility_date = "2025-01-01"
+
+[[kv_namespaces]]
+binding = "REELS_KV"
+id = "1320a80f74eb4e7e8e5537aab5e1910c"
