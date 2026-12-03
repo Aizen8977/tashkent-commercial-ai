@@ -65,6 +65,7 @@ jobs:
           for f in media/*; do
             i=$((i+1))
             ext="${f##*.}"
+            ext="${ext,,}"
 
             case "$ext" in
               jpg|jpeg|png|webp)
