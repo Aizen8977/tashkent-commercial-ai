@@ -306,6 +306,8 @@ async function dispatchReelWorkflow(chatId, saved, githubToken) {
       200,
       chatId
     ) || "не указан";
+    const server = safeHeader("Server", response.headers.get("Server"), githubToken, 80, chatId) || "не указан";
+    const cfRay = safeHeader("CF-Ray", response.headers.get("CF-Ray"), githubToken, 100, chatId) || "не указан";
     const rawMessage = typeof responseData?.message === "string"
       ? responseData.message
       : isPlainTextContentType(contentType)
@@ -318,6 +320,8 @@ async function dispatchReelWorkflow(chatId, saved, githubToken) {
       "; Content-Type: " + contentType +
       "; X-GitHub-Request-Id: " + requestId +
       "; X-Accepted-GitHub-Permissions: " + acceptedPermissions +
+      "; Server: " + server +
+      "; CF-Ray: " + cfRay +
       "; Сообщение GitHub: " + (safeMessage || "не указано") +
       ". Материалы сохранены; после исправления повтори /render."
     );
