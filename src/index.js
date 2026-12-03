@@ -272,6 +272,7 @@ async function dispatchReelWorkflow(chatId, saved, githubToken) {
           "Authorization": "Bearer " + githubToken,
           "Accept": "application/vnd.github+json",
           "X-GitHub-Api-Version": "2022-11-28",
+          "User-Agent": "tashkent-commercial-ai",
           "Content-Type": "application/json"
         },
         body: JSON.stringify({
